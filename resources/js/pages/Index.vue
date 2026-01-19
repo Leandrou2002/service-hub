@@ -1,19 +1,18 @@
 <script setup>
-import { Link, usePage } from '@inertiajs/vue3'
+import {Head, Link, usePage } from '@inertiajs/vue3'
 
 const props = defineProps({
   tickets: Object,
-})
+}) 
 
 const page = usePage()
 </script>
-
 <template>
   <div class="p-6">
     <div class="flex items-center justify-between mb-6">
       <h1 class="text-2xl font-bold">Tickets</h1>
-      <Link class="underline" :href="route('tickets.create')">Novo Ticket</Link>
-    </div>
+<!--       <Link class="underline" :href="route('tickets.create')">Novo Ticket</Link>
+ -->    </div>
 
     <div v-if="page.props.flash?.success" class="mb-4 p-3 border">
       {{ page.props.flash.success }}
@@ -39,8 +38,8 @@ const page = usePage()
             <td class="p-3">{{ t.project?.name }} ({{ t.project?.company?.name }})</td>
             <td class="p-3">{{ t.assignee?.name ?? '-' }}</td>
             <td class="p-3">
-              <Link class="underline" :href="route('tickets.show', t.id)">Ver</Link>
-            </td>
+<!--               <Link class="underline" :href="route('tickets.show', t.id)">Ver</Link>
+ -->            </td>
           </tr>
         </tbody>
       </table>

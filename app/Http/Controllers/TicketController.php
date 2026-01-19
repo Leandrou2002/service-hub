@@ -22,7 +22,7 @@ public function index(): Response
             ->paginate(10)
             ->withQueryString();
 
-        return Inertia::render('tickets/Index', [
+        return Inertia::render('Index', [
             'tickets' => $tickets,
         ]);
     }

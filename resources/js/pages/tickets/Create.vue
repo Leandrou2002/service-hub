@@ -25,8 +25,8 @@ function submit() {
   <div class="p-6 max-w-2xl">
     <div class="flex items-center justify-between mb-6">
       <h1 class="text-2xl font-bold">Novo Ticket</h1>
-      <Link class="underline" :href="route('tickets.index')">Voltar</Link>
-    </div>
+<!--       <Link class="underline" :href="route('tickets.index')">Voltar</Link>
+ -->    </div>
 
     <form class="space-y-4" @submit.prevent="submit">
       <div>

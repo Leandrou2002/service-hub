@@ -5,6 +5,31 @@ import { type BreadcrumbItem } from '@/types';
 import { Head } from '@inertiajs/vue3';
 import PlaceholderPattern from '../components/PlaceholderPattern.vue';
 
+type TicketRow = {
+    id: number;
+    title: string;
+    status: string;
+    created_at: string;
+    project?: { id: number; name: string } | null;
+    assignee?: { id: number; name: string } | null;
+};
+
+const props = withDefaults(defineProps<{
+  stats?: {
+    tickets_open: number;
+    tickets_processing: number;
+    tickets_done: number;
+  };
+  recentTickets?: any[];
+}>(), {
+  stats: () => ({
+    tickets_open: 0,
+    tickets_processing: 0,
+    tickets_done: 0,
+  }),
+  recentTickets: () => [],
+});
+
 const breadcrumbs: BreadcrumbItem[] = [
     {
         title: 'Dashboard',
